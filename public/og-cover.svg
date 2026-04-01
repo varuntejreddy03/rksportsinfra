@@ -1,0 +1,35 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#070A12" />
+  <rect x="40" y="40" width="1120" height="550" rx="36" fill="#0B0F1A" stroke="rgba(0,194,255,0.25)" />
+  <path d="M0 520L400 360L1200 630H0V520Z" fill="#0A3F6B" opacity="0.5" />
+  <path d="M0 580L570 300L1200 630H0V580Z" fill="#00C2FF" opacity="0.12" />
+  <text x="84" y="210" fill="#FFFFFF" font-family="'Bebas Neue', sans-serif" font-size="104" letter-spacing="10">
+    RK SPORTS INFRA
+  </text>
+  <text x="84" y="304" fill="#00C2FF" font-family="'Bebas Neue', sans-serif" font-size="132" letter-spacing="10">
+    WE BUILD YOUR FUTURE
+  </text>
+  <text x="88" y="380" fill="#DCE7F2" font-family="'DM Sans', sans-serif" font-size="30">
+    Premium sports infrastructure across Andhra Pradesh
+  </text>
+  <text x="88" y="428" fill="#DCE7F2" font-family="'DM Sans', sans-serif" font-size="30">
+    Box cricket, football turfs, basketball courts, multi-sport arenas
+  </text>
+  <g transform="translate(876 122)">
+    <circle cx="120" cy="120" r="120" fill="#0D1B2A" stroke="rgba(0,194,255,0.45)" />
+    <path
+      d="M174 56L224 47L194 74L220 82L178 92L141 119L174 123L149 144L105 151L80 181L46 196L72 161L95 140L129 132L108 124L141 102L174 56Z"
+      fill="#00C2FF"
+    />
+    <path
+      d="M42 179C61 167 75 147 88 125C96 112 104 99 118 90C130 82 149 77 168 78L158 92C146 93 136 98 128 104C116 114 109 129 101 142C88 162 73 185 49 201L30 202L42 179Z"
+      fill="white"
+    />
+    <path
+      d="M86 87C100 87 110 78 110 65C110 52 100 43 86 43C72 43 62 52 62 65C62 78 72 87 86 87Z"
+      fill="white"
+    />
+    <path d="M20 175H92" stroke="#00C2FF" stroke-width="12" stroke-linecap="round" opacity="0.7" />
+    <path d="M0 204H68" stroke="#00C2FF" stroke-width="12" stroke-linecap="round" opacity="0.45" />
+  </g>
+</svg>
