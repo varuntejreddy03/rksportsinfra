@@ -1,101 +1,96 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
-import ReactPlayer from 'react-player';
 import SectionHeading from './SectionHeading';
 import { reels } from '../data/reels';
 
-export default function YouTubeReels() {
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
-  const [dragLimit, setDragLimit] = useState(0);
+const EASE = [0.22, 1, 0.36, 1];
 
-  useEffect(() => {
-    const updateDragLimit = () => {
-      if (!viewportRef.current || !trackRef.current) {
-        return;
-      }
+function extractId(url) {
+  if (!url) return null;
+  const match = url.match(/shorts\/([^?&/]+)/);
+  return match ? match[1] : null;
+}
 
-      setDragLimit(
-        Math.max(trackRef.current.scrollWidth - viewportRef.current.offsetWidth, 0),
-      );
-    };
-
-    updateDragLimit();
-    window.addEventListener('resize', updateDragLimit);
-    return () => window.removeEventListener('resize', updateDragLimit);
-  }, []);
+function ReelCard({ reel, index }) {
+  const [playing, setPlaying] = useState(false);
+  const videoId = extractId(reel.youtubeUrl);
 
   return (
-    <section id="reels" data-section className="-mt-8 bg-[#070A12] section-shell clip-diagonal-down">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-12 text-center">
-          <SectionHeading
-            eyebrow="LIVE BUILD MOMENTS"
-            title="ON THE GROUND"
-            description="Watch our latest builds and installations across South India."
-            align="center"
-          />
-        </div>
-
-        <div ref={viewportRef} className="overflow-hidden">
-          <motion.div
-            ref={trackRef}
-            drag="x"
-            dragConstraints={{ left: -dragLimit, right: 0 }}
-            className="scrollbar-hide flex gap-6 overflow-x-auto px-4 pb-4 snap-x snap-mandatory"
-          >
-            {reels.map((reel) => (
-              <div
-                key={reel.id}
-                className="snap-start shrink-0"
-              >
-                <div className="group relative flex h-[340px] w-[160px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[24px] border border-white/5 bg-[#0D1B2A] transition duration-300 hover:scale-[1.02] hover:border-cyan-400/30 hover:shadow-[0_0_40px_rgba(0,194,255,0.15)] sm:h-[380px] sm:w-[200px] md:h-[420px] md:w-[220px]">
-                  {reel.youtubeUrl ? (
-                    <ReactPlayer url={reel.youtubeUrl} width="100%" height="100%" playing={false} controls />
-                  ) : (
-                    <>
-                      <div className="absolute inset-0 bg-gradient-to-b from-[#0D1B2A] to-[#070A12]" />
-                      <div className="relative z-10 flex flex-col items-center justify-center">
-                        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-full border-2 border-cyan-400/40">
-                          <Play className="h-6 w-6 fill-cyan-400 text-cyan-400" />
-                        </div>
-                        <p className="mt-4 font-display text-lg uppercase tracking-widest text-white/60">
-                          COMING SOON
-                        </p>
-                        <div className="mt-4 flex gap-2">
-                          {[0, 1, 2].map((dot) => (
-                            <span
-                              key={dot}
-                              className="h-2 w-2 rounded-full bg-cyan-400"
-                              style={{
-                                animation: 'pulse 1.2s ease-in-out infinite',
-                                animationDelay: `${dot * 0.15}s`,
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="absolute bottom-5 w-full text-center">
-                        <p className="font-display text-sm uppercase tracking-widest text-white/40">
-                          {reel.label}
-                        </p>
-                        <p className="mt-1 font-body text-xs uppercase tracking-widest text-cyan-400">
-                          {reel.location}
-                        </p>
-                      </div>
-                    </>
-                  )}
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
+      className="shrink-0 w-[185px] sm:w-[200px] md:w-[220px]"
+    >
+      <div className="rounded-[20px] border border-turf/30 bg-field-gray/30 p-2.5 transition duration-300 hover:border-turf hover:shadow-[0_0_24px_rgba(46,204,113,0.15)]">
+        <div className="relative overflow-hidden rounded-[14px] bg-black" style={{ aspectRatio: '9/16' }}>
+          {playing && videoId ? (
+            <iframe
+              title={reel.title}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=0&controls=1&rel=0&modestbranding=1&playsinline=1`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => videoId && setPlaying(true)}
+              className="group absolute inset-0 w-full h-full"
+            >
+              {videoId ? (
+                <img
+                  src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+                  alt={reel.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="h-full w-full bg-gradient-to-b from-field-gray to-pitch-black" />
+              )}
+              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition duration-300" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-turf shadow-[0_0_28px_rgba(46,204,113,0.55)] transition duration-300 group-hover:scale-110 group-hover:shadow-[0_0_40px_rgba(46,204,113,0.8)]">
+                  <svg className="h-6 w-6 fill-[#050805] ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
               </div>
-            ))}
-          </motion.div>
+            </button>
+          )}
         </div>
+      </div>
+      <div className="mt-3 px-1">
+        <p className="font-accent text-[0.75rem] uppercase tracking-[0.18em] text-chalk">{reel.label}</p>
+        <p className="mt-0.5 text-xs font-light text-chalk/50">{reel.location}</p>
+      </div>
+    </motion.div>
+  );
+}
 
-        <p className="mt-6 text-center font-body text-xs uppercase tracking-widest text-white/20">
-          &larr; Drag to explore &rarr;
-        </p>
+export default function YouTubeReels() {
+  return (
+    <section id="reels" data-section className="section-shell scroll-mt-28 relative overflow-hidden"
+      style={{
+        backgroundImage: [
+          'linear-gradient(180deg, rgba(5,8,5,0.90) 0%, rgba(5,8,5,0.95) 100%)',
+          "url('/hero-bg-2.jpg')",
+        ].join(', '),
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
+      <div className="section-frame relative">
+        <SectionHeading
+          label="WATCH OUR WORK"
+          title="Real Projects. Real Results."
+          description="Live builds, surface finishes, and handovers from RK Sports Infra projects across South India."
+        />
+        <p className="mt-4 font-accent text-[0.72rem] uppercase tracking-[0.16em] text-chalk/40">Click to play · Drag to explore</p>
+        <div className="scrollbar-hide -mx-5 mt-8 flex gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:-mx-16 lg:px-16 xl:-mx-24 xl:px-24 snap-x snap-mandatory">
+          {reels.map((reel, index) => (
+            <ReelCard key={reel.id} reel={reel} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   );

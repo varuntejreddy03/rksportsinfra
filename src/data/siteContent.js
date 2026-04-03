@@ -26,7 +26,7 @@ export const NAV_LINKS = [
 ];
 
 export const STATS = [
-  { value: 500, suffix: '+', lines: ['Projects', 'Delivered'] },
+  { value: 120, suffix: '+', lines: ['Projects', 'Delivered'] },
   { value: 12, suffix: '+', lines: ['Years', 'Experience'] },
   { value: 4, suffix: '', lines: ['States', 'Covered'] },
   { value: 100, suffix: '%', lines: ['Turnkey', 'Delivery'] },
@@ -117,7 +117,7 @@ export const WHY_POINTS = [
 ];
 
 export const TRUST_ITEMS = [
-  { icon: Trophy, text: '500+ Projects Delivered' },
+  { icon: Trophy, text: '120+ Projects Delivered' },
   { icon: MapPin, text: '4 States' },
   { icon: Check, text: '100% Turnkey' },
   { icon: Phone, text: 'Free Site Visit' },

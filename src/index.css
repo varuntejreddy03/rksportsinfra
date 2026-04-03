@@ -24,8 +24,8 @@
     margin: 0;
     overflow-x: hidden;
     background:
-      radial-gradient(circle at top, rgba(46, 204, 113, 0.06), transparent 30%),
-      linear-gradient(180deg, var(--dark-field), var(--pitch-black));
+      linear-gradient(180deg, rgba(5,8,5,0.92), rgba(5,8,5,0.97)),
+      url('/hero-bg-4.jpg') center / cover fixed;
     color: var(--chalk-white);
     font-family: 'DM Sans', sans-serif;
     text-rendering: optimizeLegibility;

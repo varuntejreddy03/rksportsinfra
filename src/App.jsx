@@ -23,26 +23,66 @@ import { useCountUp } from './hooks/useCountUp';
 const EASE = [0.22, 1, 0.36, 1];
 
 const heroBackground = {
-  backgroundColor: 'var(--dark-field)',
   backgroundImage: [
-    'radial-gradient(circle at 50% 100%, rgba(46, 204, 113, 0.2), transparent 42%)',
-    'linear-gradient(180deg, rgba(10, 15, 10, 0.65), rgba(5, 8, 5, 0.9))',
-    'repeating-linear-gradient(135deg, rgba(46, 204, 113, 0.03) 0px, rgba(46, 204, 113, 0.03) 1px, transparent 1px, transparent 18px)',
+    'linear-gradient(180deg, rgba(5,8,5,0.55) 0%, rgba(5,8,5,0.82) 100%)',
+    "url('/hero-bg-1.jpg')",
   ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
 };
 
-const ctaBackground = {
-  backgroundColor: 'var(--dark-field)',
+const aboutBackground = {
   backgroundImage: [
-    'radial-gradient(circle at 50% 15%, rgba(46, 204, 113, 0.16), transparent 38%)',
-    'linear-gradient(180deg, rgba(10, 15, 10, 1), rgba(5, 8, 5, 1))',
+    'linear-gradient(180deg, rgba(5,8,5,0.88) 0%, rgba(10,15,10,0.93) 100%)',
+    "url('/hero-bg-2.jpg')",
   ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center top',
+};
+
+const servicesBackground = {
+  backgroundImage: [
+    'linear-gradient(180deg, rgba(5,8,5,0.91) 0%, rgba(10,15,10,0.95) 100%)',
+    "url('/hero-bg-3.jpg')",
+  ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
 };
 
 const showcaseBackground = {
-  backgroundColor: 'var(--pitch-black)',
-  backgroundImage:
-    'linear-gradient(90deg, rgba(46, 204, 113, 0) 0%, rgba(46, 204, 113, 0.12) 50%, rgba(46, 204, 113, 0) 100%)',
+  backgroundImage: [
+    'linear-gradient(180deg, rgba(5,8,5,0.90) 0%, rgba(5,8,5,0.95) 100%)',
+    "url('/hero-bg-4.jpg')",
+  ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+};
+
+const whyBackground = {
+  backgroundImage: [
+    'linear-gradient(135deg, rgba(5,8,5,0.88) 0%, rgba(13,43,26,0.92) 100%)',
+    "url('/hero-bg-1.jpg')",
+  ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center bottom',
+};
+
+const ctaBackground = {
+  backgroundImage: [
+    'linear-gradient(180deg, rgba(5,8,5,0.87) 0%, rgba(5,8,5,0.95) 100%)',
+    "url('/hero-bg-2.jpg')",
+  ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+};
+
+const footerBackground = {
+  backgroundImage: [
+    'linear-gradient(180deg, rgba(5,8,5,0.95) 0%, rgba(5,8,5,0.98) 100%)',
+    "url('/hero-bg-3.jpg')",
+  ].join(', '),
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
 };
 
 function makeShortEmbedUrl(id, { autoplay = false, controls = 1 } = {}) {
@@ -213,22 +253,43 @@ function ServiceCard({ icon: Icon, title, description, index }) {
 }
 
 function VideoCard({ id, label, location, index }) {
+  const [playing, setPlaying] = useState(false);
+
   return (
     <motion.article
       animate={{ y: [0, -6, 0] }}
       transition={{ duration: 3.2, repeat: Number.POSITIVE_INFINITY, repeatType: 'mirror', ease: 'easeInOut', delay: index * 0.14 }}
-      className="w-[270px] shrink-0 snap-start sm:w-[290px]"
+      className="w-[200px] shrink-0 snap-start sm:w-[220px]"
     >
       <div className="rounded-[20px] border border-turf/30 bg-field-gray/30 p-3 transition duration-300 hover:scale-[1.02] hover:border-turf">
-        <div className="overflow-hidden rounded-[16px]">
-          <iframe
-            title={`${label} ${location}`}
-            src={makeShortEmbedUrl(id, { controls: 1 })}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="h-[480px] w-full bg-black"
-          />
+        <div className="relative overflow-hidden rounded-[16px] bg-black" style={{ aspectRatio: '9/16' }}>
+          {playing ? (
+            <iframe
+              title={`${label} ${location}`}
+              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=0&controls=1&rel=0&modestbranding=1&playsinline=1`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              className="group absolute inset-0 w-full h-full"
+            >
+              <img
+                src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`}
+                alt={label}
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition duration-300" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-turf shadow-[0_0_24px_rgba(46,204,113,0.6)] transition duration-300 group-hover:scale-110">
+                  <svg className="h-6 w-6 fill-pitch-black ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+            </button>
+          )}
         </div>
       </div>
       <div className="mt-4">
@@ -289,8 +350,8 @@ export default function App() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] bg-[url('/noise.png')] opacity-[0.045]" />
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled ? 'border-b border-turf/10 bg-[rgba(5,8,5,0.92)] shadow-[0_14px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl' : 'bg-transparent'
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-turf/10 ${
+          scrolled ? 'bg-[rgba(5,8,5,0.95)] shadow-[0_4px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl' : 'bg-[rgba(5,8,5,0.75)] backdrop-blur-md'
         }`}
       >
         <div className="section-frame flex items-center justify-between px-5 py-4 sm:px-6 md:px-10 lg:px-16 xl:px-24">
@@ -300,15 +361,13 @@ export default function App() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="flex items-center gap-3"
+            className="shrink-0"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-[16px] border border-turf/20 bg-[var(--muted-turf)]">
-              <BrandMark className="h-8 w-8 text-turf" />
-            </div>
-            <div>
-              <p className="font-display text-[1.7rem] uppercase leading-none tracking-[0.08em] text-chalk">RK Sports Infra</p>
-              <p className="font-accent text-[0.72rem] uppercase tracking-[0.16em] text-turf">Premium Sports Infrastructure</p>
-            </div>
+            <img
+              src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
+              alt="RK Sports Infra"
+              className="h-12 w-auto object-contain"
+            />
           </motion.a>
 
           <nav className="hidden items-center gap-8 lg:flex">
@@ -338,9 +397,12 @@ export default function App() {
             <motion.div initial={{ x: '14%' }} animate={{ x: 0 }} exit={{ x: '14%' }} transition={{ duration: 0.45, ease: EASE }} className="section-shell flex h-full flex-col justify-between">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-display text-[2rem] uppercase tracking-[0.08em] text-chalk">RK Sports Infra</p>
-                  <p className="font-accent text-[0.72rem] uppercase tracking-[0.16em] text-turf">South India</p>
-                </div>
+                <img
+                  src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
+                  alt="RK Sports Infra"
+                  className="h-14 w-auto object-contain"
+                />
+              </div>
                 <button
                   type="button"
                   data-cursor="hover"
@@ -382,7 +444,7 @@ export default function App() {
         <section id="home" data-section className="relative scroll-mt-28 overflow-hidden" style={heroBackground}>
           <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.04]" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-turf" />
-          <div className="section-frame relative grid min-h-screen gap-14 px-5 pb-16 pt-28 sm:px-6 md:px-10 lg:grid-cols-[1.08fr_minmax(320px,430px)] lg:items-center lg:px-16 xl:px-24">
+          <div className="section-frame relative grid min-h-screen gap-8 px-5 pb-10 pt-20 sm:px-6 md:px-10 lg:grid-cols-[1.2fr_minmax(260px,320px)] lg:items-center lg:px-16 xl:px-24">
             <div className="pointer-events-none absolute left-0 top-[16%] font-display text-[20vw] uppercase leading-none text-chalk/[0.03]">SPORTS</div>
             <div className="absolute right-5 top-28 flex gap-3 sm:right-6 md:right-10 lg:right-16 xl:right-24">
               {[0, 1, 2].map((dot) => <span key={dot} className="h-2.5 w-2.5 rounded-full bg-turf animate-radar" style={{ animationDelay: `${dot * 0.35}s` }} />)}
@@ -392,27 +454,27 @@ export default function App() {
               <motion.p variants={{ hidden: { opacity: 0, y: 26 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="eyebrow">
                 ANDHRA PRADESH · TELANGANA · TAMIL NADU · KARNATAKA
               </motion.p>
-              <div className="mt-6 overflow-hidden">
+              <div className="mt-3 overflow-hidden">
                 <motion.h1 variants={{ hidden: { opacity: 0, y: 86 }, show: { opacity: 1, y: 0, transition: { duration: 0.95, ease: EASE } } }} className="font-display text-[clamp(4.3rem,9vw,6rem)] uppercase leading-[0.88] tracking-[0.03em] text-chalk">
                   Building World-Class Sports Infrastructure
                 </motion.h1>
               </div>
-              <motion.p variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-5 font-heading text-[clamp(1.3rem,2.1vw,1.55rem)] font-semibold text-turf">
+              <motion.p variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-3 font-heading text-[clamp(1.3rem,2.1vw,1.55rem)] font-semibold text-turf">
                 From Box Cricket Arenas to Professional Courts
               </motion.p>
-              <motion.p variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-6 max-w-2xl text-base font-light leading-8 text-chalk/70 md:text-lg">
+              <motion.p variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-3 max-w-2xl text-base font-light leading-8 text-chalk/70 md:text-lg">
                 We design, build, and deliver complete turnkey sports projects across South India for venue owners, academies, clubs, and sports entrepreneurs.
               </motion.p>
-              <motion.div variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <motion.div variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-6 flex flex-col gap-4 sm:flex-row">
                 <a href="#contact" data-cursor="hover" className="button-primary">Get Free Site Visit</a>
                 <a href={CONTACT_INFO.phoneHref} data-cursor="hover" className="button-secondary">Call Now</a>
               </motion.div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.4, ease: EASE }} className="relative z-10">
-              <p className="mb-4 font-accent text-[0.8rem] uppercase tracking-[0.16em] text-chalk">Recent Project</p>
-              <motion.div animate={{ y: [0, -6, 0], rotate: [2, 1.6, 2] }} transition={{ duration: 6, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }} className="mx-auto w-full max-w-[420px] rounded-[24px] border-2 border-turf bg-[rgba(5,8,5,0.84)] p-3 shadow-[0_28px_80px_rgba(46,204,113,0.18)] lg:mr-0">
-                <div className="overflow-hidden rounded-[16px] bg-black">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.4, ease: EASE }} className="relative z-10 flex flex-col items-center lg:items-end">
+              <p className="mb-3 font-accent text-[0.8rem] uppercase tracking-[0.16em] text-chalk/70">Recent Project</p>
+              <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 6, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }} className="w-full max-w-[240px] rounded-[20px] border border-turf/50 bg-[rgba(5,8,5,0.84)] p-2 shadow-[0_20px_60px_rgba(46,204,113,0.15)]">
+                <div className="overflow-hidden rounded-[14px] bg-black">
                   <iframe
                     title="Recent RK Sports Infra project"
                     src={makeShortEmbedUrl(HERO_VIDEO_ID, { autoplay: true, controls: 0 })}
@@ -426,8 +488,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" data-section className="section-shell scroll-mt-28 bg-field-gray">
-          <div aria-hidden="true" className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: LINEN_TEXTURE }} />
+        <section id="about" data-section className="section-shell scroll-mt-28 relative" style={aboutBackground}>
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
           <div className="section-frame relative">
             <div className="pointer-events-none absolute left-0 top-0 font-display text-[28vw] leading-none text-turf/[0.08] lg:hidden">01</div>
             <div className="grid gap-12 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-20">
@@ -463,7 +525,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="services" data-section className="section-shell scroll-mt-28 bg-dark-field">
+        <section id="services" data-section className="section-shell scroll-mt-28 relative" style={servicesBackground}>
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
           <div className="section-frame">
             <SectionHeading
               label="WHAT WE BUILD"
@@ -476,7 +539,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="showcase" data-section className="section-shell scroll-mt-28 overflow-hidden bg-pitch-black" style={showcaseBackground}>
+        <section id="showcase" data-section className="section-shell scroll-mt-28 overflow-hidden relative" style={showcaseBackground}>
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
           <div className="section-frame relative">
             <SectionHeading
               label="WATCH OUR WORK"
@@ -533,7 +597,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="why-us" data-section className="section-shell scroll-mt-28 bg-[#0D2B1A]">
+        <section id="why-us" data-section className="section-shell scroll-mt-28 relative" style={whyBackground}>
+          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
           <div className="section-frame grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
               <motion.p
@@ -575,7 +640,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" data-section className="section-shell scroll-mt-28 overflow-hidden" style={ctaBackground}>
+        <section id="contact" data-section className="section-shell scroll-mt-28 overflow-hidden relative" style={ctaBackground}>
           <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.04]" />
           <div className="section-frame relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
@@ -650,17 +715,16 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="section-shell bg-pitch-black pb-8 pt-16">
+      <footer className="section-shell pb-8 pt-16 relative" style={footerBackground}>
+        <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
         <div className="section-frame grid gap-12 lg:grid-cols-[1.1fr_0.7fr_1.2fr] lg:gap-16">
           <div>
-            <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-[18px] border border-turf/20 bg-[var(--muted-turf)]">
-                <BrandMark className="h-9 w-9 text-turf" />
-              </div>
-              <div>
-                <p className="font-display text-[2rem] uppercase leading-none tracking-[0.08em] text-chalk">RK Sports Infra</p>
-                <p className="font-accent text-[0.72rem] uppercase tracking-[0.16em] text-turf">We build your future.</p>
-              </div>
+            <div>
+              <img
+                src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
+                alt="RK Sports Infra"
+                className="h-16 w-auto object-contain"
+              />
             </div>
             <p className="mt-6 max-w-md text-base font-light leading-7 text-chalk/64">
               Premium sports infrastructure delivery for ambitious venues, academies, schools, clubs, and sports entrepreneurs across South India.
