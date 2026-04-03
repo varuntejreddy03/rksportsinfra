@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
+const INTERACTIVE_SELECTOR =
+  'a, button, input, select, textarea, [data-cursor="hover"], [role="button"]';
+
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [position, setPosition] = useState({ x: -100, y: -100 });
 
   useEffect(() => {
@@ -11,6 +15,7 @@ export default function CustomCursor() {
 
     updateEnabled();
     media.addEventListener('change', updateEnabled);
+
     return () => media.removeEventListener('change', updateEnabled);
   }, []);
 
@@ -19,12 +24,24 @@ export default function CustomCursor() {
       return undefined;
     }
 
-    const move = (event) => setPosition({ x: event.clientX, y: event.clientY });
+    const moveCursor = (event) => {
+      setPosition({ x: event.clientX, y: event.clientY });
+    };
 
-    window.addEventListener('mousemove', move);
+    const updateHoverState = (event) => {
+      setHovered(Boolean(event.target?.closest?.(INTERACTIVE_SELECTOR)));
+    };
+
+    window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('mouseover', updateHoverState);
+    window.addEventListener('focusin', updateHoverState);
+    window.addEventListener('mouseout', updateHoverState);
 
     return () => {
-      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mousemove', moveCursor);
+      window.removeEventListener('mouseover', updateHoverState);
+      window.removeEventListener('focusin', updateHoverState);
+      window.removeEventListener('mouseout', updateHoverState);
     };
   }, [enabled]);
 
@@ -34,12 +51,17 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      animate={{ x: position.x - 10, y: position.y - 10 }}
-      transition={{ type: 'spring', stiffness: 520, damping: 34, mass: 0.25 }}
       className="custom-cursor"
-    >
-      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-brand-cyan/80" />
-      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-brand-cyan/80" />
-    </motion.div>
+      animate={{
+        x: position.x - 9,
+        y: position.y - 9,
+        scale: hovered ? 1.85 : 1,
+      }}
+      transition={{
+        x: { type: 'spring', stiffness: 520, damping: 34, mass: 0.24 },
+        y: { type: 'spring', stiffness: 520, damping: 34, mass: 0.24 },
+        scale: { type: 'spring', stiffness: 360, damping: 24 },
+      }}
+    />
   );
 }

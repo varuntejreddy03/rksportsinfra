@@ -34,26 +34,16 @@ export default function About() {
 
           <div className="mt-6 space-y-4 font-body text-sm leading-relaxed text-white/70 md:text-base">
             <p>
-              RK SPORTS INFRA is a leading sports infrastructure development company committed to
-              building high-quality, performance-driven sports facilities across Andhra Pradesh. With a
-              strong foundation in design, planning, and execution, we specialize in delivering
-              end-to-end solutions for modern sports environments.
+              RK Sports Infra is a leading sports infrastructure development company based in Andhra Pradesh, specializing in end-to-end construction of modern sports facilities.
             </p>
             <p>
-              From box cricket arenas and football turfs to basketball, volleyball, and multi-sport
-              courts, we bring ideas to life with precision and professionalism. Our expertise includes
-              acrylic flooring systems, synthetic turf installation, and complete ground development
-              tailored to meet professional standards.
+              With a strong focus on quality, durability, and international standards, we deliver customized solutions for box cricket arenas, acrylic courts, synthetic turf grounds, and multi-sport facilities.
             </p>
             <p>
-              We believe every project is more than construction - it is about creating a space where
-              passion for sports comes alive. Our team focuses on durability, safety, and performance,
-              continuously adopting the latest technologies to stay ahead in the sports infrastructure
-              industry.
+              From planning and design to execution and final delivery, we handle every aspect of the project with precision and professionalism.
             </p>
             <p>
-              Our vision is to become the most trusted and preferred sports infrastructure company in
-              Andhra Pradesh, delivering world-class facilities that inspire athletes and communities.
+              Our mission is to transform open spaces into high-performance sports environments that inspire athletes and communities.
             </p>
           </div>
         </motion.div>
@@ -74,8 +64,8 @@ export default function About() {
               }}
             >
               <img
-                src="https://images.unsplash.com/photo-1567958451986-2de427a4a0be?w=800"
-                alt="Sports turf field"
+                src="/hero-bg-4.jpg"
+                alt="RK Sports Infra Ground"
                 loading="lazy"
                 className="h-full w-full rounded-2xl object-cover"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 90%, 85% 100%, 0 100%)' }}

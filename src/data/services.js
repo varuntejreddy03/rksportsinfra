@@ -1,40 +1,49 @@
 export const services = [
   {
     icon: 'Target',
-    title: 'BOX CRICKET ARENAS',
-    description:
-      'High-energy cricket boxes engineered for compact urban footprints, premium turf response, and night-play impact.',
+    title: 'Box Cricket Ground',
+    description: 'High-energy cricket boxes engineered for compact urban footprints, premium turf response, and night-play impact.',
   },
   {
-    icon: 'Dribbble',
-    title: 'FOOTBALL TURFS',
-    description:
-      'Professional-grade football surfaces with drainage, shock absorption, and lighting-first planning for all-weather use.',
+    icon: 'Layers',
+    title: 'Acrylic Flooring',
+    description: 'Professional surfaces for Basketball, Tennis, Badminton, Pickleball, and Running Tracks.',
   },
   {
-    icon: 'Circle',
-    title: 'BASKETBALL COURTS',
-    description:
-      'Performance acrylic systems with competition-ready markings, grip control, and clean architectural detailing.',
+    icon: 'Leaf',
+    title: 'Synthetic Turf Installation',
+    description: 'Professional-grade synthetic turf providing authentic feel and durability for Football and Cricket.',
   },
   {
-    icon: 'Award',
-    title: 'VOLLEYBALL COURTS',
-    description:
-      'Durable indoor and outdoor volleyball courts built for safety, visibility, and repeat-use intensity.',
+    icon: 'Activity',
+    title: 'Volleyball & Pickleball Courts',
+    description: 'Durable and high-performance courts built to exact specifications for competitive and recreational use.',
   },
   {
-    icon: 'Grid2x2',
-    title: 'MULTI-SPORT COURTS',
-    description:
-      'Flexible sport environments designed to switch formats without compromising player flow or spectator experience.',
+    icon: 'Box',
+    title: 'Indoor & Outdoor Badminton',
+    description: 'Premium badminton courts designed with optimal shock absorption, grip control, and lighting.',
+  },
+  {
+    icon: 'Smile',
+    title: 'Kids Soft Play Zones',
+    description: 'Safe, colorful, and engaging soft play infrastructures perfect for parks, schools, and private areas.',
+  },
+  {
+    icon: 'Lightbulb',
+    title: 'Sports Lighting & High Mast',
+    description: 'Advanced illumination setups ensuring clear visibility, minimal glare, and night-play efficiency.',
+  },
+  {
+    icon: 'Shield',
+    title: 'Fencing & Safety Netting',
+    description: 'Heavy-duty containment structures and roof netting providing total player and spectator safety.',
   },
   {
     icon: 'Building2',
-    title: 'COMPLETE GROUND DEVELOPMENT',
-    description:
-      'End-to-end site planning, civil execution, surfacing, fencing, lighting, and finishing under one accountable team.',
+    title: 'Turnkey Sports Projects',
+    description: 'End-to-end civil execution, surfacing, and finishing under one accountable team.',
   },
 ];
 
-export const specialtyTags = ['ACRYLIC FLOORING SYSTEMS', 'SYNTHETIC TURF INSTALLATION'];
+export const specialtyTags = ['QUALITY', 'DURABILITY', 'INTERNATIONAL STANDARDS'];

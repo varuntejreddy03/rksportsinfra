@@ -1,22 +1,28 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Award,
-  Building2,
-  Circle,
-  Dribbble,
-  Grid2x2,
   Target,
+  Layers,
+  Leaf,
+  Activity,
+  Box,
+  Smile,
+  Lightbulb,
+  Shield,
+  Building2,
 } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { services, specialtyTags } from '../data/services';
 
 const iconMap = {
   Target,
-  Dribbble,
-  Circle,
-  Award,
-  Grid2x2,
+  Layers,
+  Leaf,
+  Activity,
+  Box,
+  Smile,
+  Lightbulb,
+  Shield,
   Building2,
 };
 

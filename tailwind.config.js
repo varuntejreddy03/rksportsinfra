@@ -4,34 +4,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          navy: '#0B0F1A',
-          dark: '#070A12',
-          steel: '#0D1B2A',
-          cyan: '#00C2FF',
-        },
+        turf: '#2ECC71',
+        deep: '#1A7A42',
+        'dark-field': '#0A0F0A',
+        'pitch-black': '#050805',
+        'field-gray': '#141A14',
+        chalk: '#F0F5F0',
+        gold: '#D4AF37',
       },
       fontFamily: {
-        display: ['"Bebas Neue"', 'cursive'],
+        display: ['"Bebas Neue"', 'sans-serif'],
+        heading: ['Rajdhani', 'sans-serif'],
         body: ['"DM Sans"', 'sans-serif'],
+        accent: ['"Barlow Condensed"', 'sans-serif'],
+        quote: ['"Cormorant Garamond"', 'serif'],
       },
       animation: {
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        float: 'float 3s ease-in-out infinite',
-        shimmer: 'shimmer 2s infinite',
+        float: 'float 3s ease-in-out infinite alternate',
+        radar: 'radar 3.6s ease-in-out infinite',
+        drift: 'drift 16s linear infinite',
       },
       keyframes: {
         float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '0%': { transform: 'translateY(0px)' },
+          '100%': { transform: 'translateY(-6px)' },
         },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
+        radar: {
+          '0%, 100%': { transform: 'scale(0.8)', opacity: '0.35' },
+          '50%': { transform: 'scale(1.45)', opacity: '1' },
+        },
+        drift: {
+          '0%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(18px, -14px, 0)' },
+          '100%': { transform: 'translate3d(0, 0, 0)' },
         },
       },
       boxShadow: {
-        cyan: '0 0 40px rgba(0,194,255,0.15)',
+        turf: '0 0 30px rgba(46, 204, 113, 0.18)',
+        'turf-strong': '0 0 24px rgba(46, 204, 113, 0.5)',
+        panel: '0 28px 80px rgba(0, 0, 0, 0.45)',
       },
     },
   },
