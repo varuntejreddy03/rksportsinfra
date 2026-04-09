@@ -141,7 +141,7 @@ export const CONTACT_INFO = {
   phoneHref: 'tel:+919963445851',
   email: 'rksportsinfra1@gmail.com',
   emailHref: 'mailto:rksportsinfra1@gmail.com',
-  location: 'Kapulauppada, Bhimili Beach Road, Visakhapatnam - 531163',
+  location: 'Madhurawada, Visakhapatnam',
   whatsapp: 'https://wa.me/919963445851',
 };
 

@@ -87,7 +87,7 @@ export default function Footer() {
         <div>
           <p className="mb-4 font-display text-lg uppercase tracking-wider text-white">CONTACT</p>
           <div className="space-y-3 font-body text-sm text-white/50">
-            <p>Kapulauppada, Bhimili Beach Road, Visakhapatnam - 531163</p>
+            <p>Madhurawada, Visakhapatnam</p>
             <p>+91 99634 45851</p>
             <p>rksportsinfra1@gmail.com</p>
           </div>

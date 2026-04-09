@@ -30,7 +30,7 @@ export default function Contact() {
     {
       icon: MapPin,
       label: 'ADDRESS',
-      value: 'Kapulauppada, Bhimili Beach Road, Visakhapatnam - 531163',
+      value: 'Madhurawada, Visakhapatnam',
       href: null,
     },
     {
@@ -128,7 +128,7 @@ export default function Contact() {
 
             <div className="mt-8 h-48 overflow-hidden rounded-xl">
               <iframe
-                src="https://maps.google.com/maps?q=17.8896,83.4515&z=15&output=embed"
+                src="https://maps.google.com/maps?q=Madhurawada,Visakhapatnam&z=15&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
