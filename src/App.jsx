@@ -234,7 +234,7 @@ function ServiceCard({ icon: Icon, title, description, index }) {
       transition={{ duration: 0.72, delay: index * 0.05, ease: EASE }}
       className="group relative h-full overflow-hidden rounded-[22px] border border-white/6 bg-field-gray p-7 transition duration-300 hover:-translate-y-1"
     >
-      <span className="absolute inset-x-0 top-0 h-px bg-turf transition-all duration-300 group-hover:h-[3px]" />
+      <span className="absolute inset-x-0 top-0 h-px bg-[#00e876] transition-all duration-300 group-hover:h-[3px]" />
       <span
         aria-hidden="true"
         className="absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100"
@@ -285,7 +285,7 @@ function VideoCard({ id, label, location, index }) {
               <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition duration-300" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-turf shadow-[0_0_24px_rgba(46,204,113,0.6)] transition duration-300 group-hover:scale-110">
-                  <svg className="h-6 w-6 fill-pitch-black ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg className="h-6 w-6 fill-pitch-black ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </div>
               </div>
             </button>
@@ -350,40 +350,56 @@ export default function App() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] bg-[url('/noise.png')] opacity-[0.045]" />
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-turf/10 ${
-          scrolled ? 'bg-[rgba(5,8,5,0.95)] shadow-[0_4px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl' : 'bg-[rgba(5,8,5,0.75)] backdrop-blur-md'
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-[#00e8761a] ${scrolled ? 'bg-[#0d1117]/95 shadow-[0_4px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl' : 'bg-[#0d1117]/85 backdrop-blur-md'
+          }`}
       >
-        <div className="section-frame flex items-center justify-between px-5 py-4 sm:px-6 md:px-10 lg:px-16 xl:px-24">
+        <div className="section-frame flex items-center justify-between px-5 py-2 sm:px-6 md:px-10 lg:px-16 xl:px-24">
           <motion.a
             href="#home"
             data-cursor="hover"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
+            whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="shrink-0"
+            className="group flex items-center gap-4 shrink-0 focus:outline-none"
           >
-            <img
-              src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
-              alt="RK Sports Infra"
-              className="h-12 w-auto object-contain"
-            />
+            <div className="relative flex h-[48px] w-[48px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#00e87655] shadow-[0_0_15px_rgba(0,232,118,0.2)] transition-all duration-300 group-hover:border-[#00e87699] group-hover:shadow-[0_0_20px_rgba(0,232,118,0.35)]">
+              <img
+                src="/rklogo.png"
+                alt="RK Sports Infra"
+                className="h-full w-full scale-[1.65] translate-y-2 object-cover transition-transform duration-500 group-hover:scale-[1.75]"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-heading text-[16px] font-bold uppercase tracking-[2px] leading-none text-white transition-colors group-hover:text-[#00e876]">
+                RK Sports Infra
+              </span>
+              <span className="mt-1 font-heading text-[9px] font-medium uppercase tracking-[1.5px] text-[#00e876]">
+                we build your future
+              </span>
+            </div>
           </motion.a>
 
           <nav className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => (
-              <a key={link.id} href={`#${link.id}`} data-cursor="hover" className={`nav-link ${activeSection === link.id ? 'is-active text-turf' : ''}`}>
+              <a key={link.id} href={`#${link.id}`} data-cursor="hover" className={`nav-link ${activeSection === link.id ? 'is-active !text-[#00e876]' : ''}`}>
                 {link.label}
               </a>
             ))}
-            <a href="#contact" data-cursor="hover" className="button-primary min-h-[46px] px-5 py-2.5">Get Quote</a>
+            <a
+              href="#contact"
+              data-cursor="hover"
+              className="button-primary min-h-[38px] px-6 py-1.5 !bg-[#00e876] !border-[#00e876] !text-black shadow-[0_0_20px_rgba(0,232,118,0.3)] hover:!shadow-[0_0_30px_rgba(0,232,118,0.5)]"
+            >
+              Get Quote
+            </a>
           </nav>
 
           <button
             type="button"
             data-cursor="hover"
             onClick={() => setMenuOpen(true)}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-[16px] border border-turf/20 text-chalk lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border border-[#00e87633] text-chalk lg:hidden"
             aria-label="Open navigation menu"
           >
             <Menu className="h-6 w-6" />
@@ -396,13 +412,23 @@ export default function App() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] bg-[rgba(5,8,5,0.98)] lg:hidden">
             <motion.div initial={{ x: '14%' }} animate={{ x: 0 }} exit={{ x: '14%' }} transition={{ duration: 0.45, ease: EASE }} className="section-shell flex h-full flex-col justify-between">
               <div className="flex items-center justify-between">
-                <div>
-                <img
-                  src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
-                  alt="RK Sports Infra"
-                  className="h-14 w-auto object-contain"
-                />
-              </div>
+                <div className="flex items-center gap-4">
+                  <div className="relative flex h-[62px] w-[62px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#00e87655] shadow-[0_0_12px_rgba(0,232,118,0.2)]">
+                    <img
+                      src="/rklogo.png"
+                      alt="RK Sports Infra"
+                      className="h-full w-full scale-[1.5] translate-y-1.5 object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-heading text-[16px] font-bold uppercase tracking-[2px] leading-none text-white">
+                      RK Sports Infra
+                    </span>
+                    <span className="mt-1 font-heading text-[9px] font-medium uppercase tracking-[1px] text-[#00e876]">
+                      we build your future
+                    </span>
+                  </div>
+                </div>
                 <button
                   type="button"
                   data-cursor="hover"
@@ -424,7 +450,7 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: index * 0.05, ease: EASE }}
                     onClick={() => setMenuOpen(false)}
-                    className="font-display text-[clamp(2.4rem,8vw,4rem)] uppercase leading-none tracking-[0.06em] text-chalk transition hover:text-turf"
+                    className="font-heading text-[clamp(2.4rem,8vw,4rem)] uppercase leading-none tracking-[0.06em] text-chalk transition hover:text-[#00e876]"
                   >
                     {link.label}
                   </motion.a>
@@ -456,7 +482,7 @@ export default function App() {
               </motion.p>
               <div className="mt-3 overflow-hidden">
                 <motion.h1 variants={{ hidden: { opacity: 0, y: 86 }, show: { opacity: 1, y: 0, transition: { duration: 0.95, ease: EASE } } }} className="font-display text-[clamp(4.3rem,9vw,6rem)] uppercase leading-[0.88] tracking-[0.03em] text-chalk">
-                  Building World-Class Sports Infrastructure
+                  Andhra's No.1 Sports Infra Developers
                 </motion.h1>
               </div>
               <motion.p variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }} className="mt-3 font-heading text-[clamp(1.3rem,2.1vw,1.55rem)] font-semibold text-turf">
@@ -721,7 +747,7 @@ export default function App() {
           <div>
             <div>
               <img
-                src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
+                src="/rklogo.png"
                 alt="RK Sports Infra"
                 className="h-16 w-auto object-contain"
               />

@@ -73,13 +73,13 @@
   }
 
   .nav-link {
-    @apply relative inline-flex min-h-[44px] items-center font-accent text-[0.9rem] uppercase tracking-[0.16em] transition duration-300;
+    @apply relative inline-flex min-h-[44px] items-center font-heading text-[13px] font-semibold uppercase tracking-[1.8px] transition duration-300;
     color: rgba(240, 245, 240, 0.72);
   }
 
   .nav-link::after {
     content: '';
-    @apply absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-turf transition-transform duration-300;
+    @apply absolute inset-x-0 -bottom-1 h-[2px] origin-left scale-x-0 bg-[#00e876] transition-transform duration-300;
   }
 
   .nav-link:hover::after,

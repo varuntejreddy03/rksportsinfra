@@ -14,7 +14,7 @@ function Logo() {
   return (
     <a href="#home" className="group shrink-0">
       <img
-        src="/Gemini_Generated_Image_ve5sa0ve5sa0ve5s_50.png"
+        src="/rklogo.png"
         alt="RK Sports Infra"
         className="h-12 w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
       />
