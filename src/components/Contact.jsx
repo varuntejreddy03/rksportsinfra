@@ -42,8 +42,8 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'EMAIL',
-      value: 'rksportsinfra1@gmail.com',
-      href: 'mailto:rksportsinfra1@gmail.com',
+      value: 'rksportsinfra123@gmail.com',
+      href: 'mailto:rksportsinfra123@gmail.com',
     },
     {
       icon: Facebook,

@@ -89,7 +89,7 @@ export default function Footer() {
           <div className="space-y-3 font-body text-sm text-white/50">
             <p>Madhurawada, Visakhapatnam</p>
             <p>+91 99634 45851</p>
-            <p>rksportsinfra1@gmail.com</p>
+            <p>rksportsinfra123@gmail.com</p>
           </div>
         </div>
       </div>

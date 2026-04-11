@@ -139,8 +139,8 @@ export const PROJECT_TYPES = [
 export const CONTACT_INFO = {
   phoneDisplay: '+91 99634 45851',
   phoneHref: 'tel:+919963445851',
-  email: 'rksportsinfra1@gmail.com',
-  emailHref: 'mailto:rksportsinfra1@gmail.com',
+  email: 'rksportsinfra123@gmail.com',
+  emailHref: 'mailto:rksportsinfra123@gmail.com',
   location: 'Madhurawada, Visakhapatnam',
   whatsapp: 'https://wa.me/919963445851',
 };
