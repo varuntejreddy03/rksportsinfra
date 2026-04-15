@@ -101,6 +101,16 @@ export default function Footer() {
         <p className="font-body text-xs uppercase tracking-widest text-white/30">
           VISAKHAPATNAM, ANDHRA PRADESH
         </p>
+        <a
+          href="https://staffarc.in"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 font-body text-xs uppercase tracking-widest text-white/30 transition hover:text-cyan-300"
+          aria-label="Built by StaffArc"
+        >
+          <span>Built by</span>
+          <img src="https://www.staffarc.in/images/Staffarc-logo.png" alt="StaffArc" className="h-4 w-auto" />
+        </a>
       </div>
     </footer>
   );

@@ -742,7 +742,7 @@ export default function App() {
       </main>
 
       <footer className="section-shell pb-8 pt-16 relative" style={footerBackground}>
-        <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
+        <div className="pointer-events-none absolute inset-0 bg-[url('/noise.png')] opacity-[0.03]" />
         <div className="section-frame grid gap-12 lg:grid-cols-[1.1fr_0.7fr_1.2fr] lg:gap-16">
           <div>
             <div>
@@ -781,8 +781,21 @@ export default function App() {
           </div>
         </div>
 
-        <div className="section-frame mt-12 border-t border-turf/18 pt-6">
-          <p className="text-sm font-light text-chalk/48">© {new Date().getFullYear()} RK Sports Infra. Premium sports infrastructure across South India.</p>
+        <div className="section-frame mt-12 flex flex-col items-center gap-2 border-t border-turf/18 pt-6 text-sm font-light text-chalk/48">
+          <a
+            href="https://staffarc.in"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 text-sm font-light text-chalk/60 transition hover:text-turf"
+            aria-label="Made with love by StaffArc"
+          >
+            <span>Made with</span>
+            <span aria-hidden="true" className="text-[#ff6b6b]">{'\u2665'}</span>
+            <span>by</span>
+            <img src="https://www.staffarc.in/images/Staffarc-logo.png" alt="StaffArc" className="h-4 w-auto" />
+            <span className="text-chalk/70">StaffArc</span>
+          </a>
+          <p className="text-sm font-light text-chalk/48">© {new Date().getFullYear()} RK Sports Infra. All rights reserved.</p>
         </div>
       </footer>
     </div>
